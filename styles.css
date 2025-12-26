@@ -1,0 +1,230 @@
+:root{
+  --bg1:#ffe6f1;
+  --bg2:#ffd0e6;
+
+  --ink:#3a2630;
+  --muted:#6c4b5a;
+
+  --cardGlass: rgba(255,255,255,.35);
+  --border: rgba(58,38,48,.14);
+  --shadow: 0 18px 40px rgba(58,38,48,.12);
+
+  /* Envelope palette */
+  --envBack:  #fff2f8;
+  --envSide:  #ffe0ef;
+  --envBottom:#ffd2e6;
+  --envFlap:  #ffc0dc;
+
+  --envOutline: rgba(58,38,48,.16);
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  color:var(--ink);
+  background:
+    radial-gradient(900px 450px at 20% 10%, rgba(255,255,255,.65), transparent 65%),
+    radial-gradient(900px 450px at 80% 0%, rgba(255,255,255,.55), transparent 60%),
+    linear-gradient(160deg, var(--bg1), var(--bg2));
+}
+
+.wrap{
+  width:min(980px, 92vw);
+  margin: clamp(18px, 4vw, 44px) auto;
+}
+
+.header{ text-align:center; }
+.title{
+  margin:0 0 8px 0;
+  font-size: clamp(26px, 3.2vw, 40px);
+  letter-spacing:-0.02em;
+}
+.subtitle{
+  margin: 0 auto;
+  max-width: 60ch;
+  color:var(--muted);
+  line-height:1.45;
+}
+
+.actions{
+  margin-top: 14px;
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.btn{
+  border:1px solid var(--border);
+  background: rgba(255,255,255,.75);
+  color:var(--ink);
+  padding: 10px 14px;
+  border-radius: 999px;
+  cursor:pointer;
+  box-shadow: 0 8px 18px rgba(58,38,48,.10);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.btn:hover{ transform: translateY(-1px); box-shadow: 0 12px 24px rgba(58,38,48,.14); }
+.btn-ghost{ background: rgba(255,255,255,.45); }
+
+.grid{
+  margin-top: 22px;
+  display:grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+@media (max-width: 860px){
+  .grid{ grid-template-columns: 1fr; }
+}
+
+.card{
+  background: var(--cardGlass);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(6px);
+}
+
+.heart{
+  display:inline-block;
+  padding: 0 6px;
+  font-weight: 800;
+  color: rgba(58,38,48,.72);
+}
+
+/* Button wrapper */
+.envBtn{
+  width:100%;
+  border:0;
+  padding:0;
+  background:transparent;
+  cursor:pointer;
+  text-align:left;
+}
+.envBtn:focus-visible .env{
+  outline: 3px solid rgba(255,127,181,.35);
+  outline-offset: 4px;
+}
+
+/* Envelope base */
+.env{
+  position: relative;
+  width: 100%;
+  height: 128px;
+  border-radius: 16px;
+  border: 1px solid var(--envOutline);
+  box-shadow: 0 14px 28px rgba(58,38,48,.12);
+  overflow: hidden;
+  background: var(--envBack);
+}
+
+.envLayer{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+
+/* Back fill */
+.envBack{
+  background: var(--envBack);
+}
+
+/* Left fold triangle */
+.envLeft{
+  background: var(--envSide);
+  clip-path: polygon(0 0, 55% 50%, 0 100%);
+  opacity: .95;
+}
+
+/* Right fold triangle */
+.envRight{
+  background: var(--envSide);
+  clip-path: polygon(100% 0, 45% 50%, 100% 100%);
+  opacity: .95;
+}
+
+/* Bottom fold */
+.envBottom{
+  background: var(--envBottom);
+  clip-path: polygon(0 100%, 50% 55%, 100% 100%);
+  opacity: .9;
+}
+
+/* Top flap */
+.envFlap{
+  background: var(--envFlap);
+  clip-path: polygon(0 0, 50% 58%, 100% 0);
+  transform-origin: top center;
+  transform: rotateX(0deg);
+  transition: transform .45s ease;
+  z-index: 3;
+  box-shadow: 0 10px 20px rgba(58,38,48,.08);
+}
+
+/* Content sits above folds but under flap */
+.envContent{
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display:flex;
+  align-items:center;
+  gap: 14px;
+  padding: 16px;
+}
+
+.envStamp{
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  display:grid;
+  place-items:center;
+  font-weight: 900;
+  background: linear-gradient(180deg, rgba(255,127,181,.28), rgba(255,192,220,.38));
+  border: 1px solid rgba(58,38,48,.12);
+  box-shadow: 0 10px 20px rgba(58,38,48,.10);
+}
+
+.envTitle{ font-weight: 800; letter-spacing:-0.01em; }
+.envSub{ margin-top: 3px; color:var(--muted); font-size: 14px; }
+
+/* Letter content */
+.letter{
+  margin-top: 12px;
+  border-radius: 16px;
+  border: 1px dashed rgba(58,38,48,.20);
+  background: rgba(255,255,255,.60);
+  padding: 14px 14px;
+  display:none;
+  line-height:1.55;
+}
+
+.envelopeCard.open .letter{
+  display:block;
+  animation: rise .20s ease-out;
+}
+
+@keyframes rise{
+  from{ transform: translateY(-4px); opacity:0; }
+  to{ transform: translateY(0); opacity:1; }
+}
+
+/* Flap opens */
+.envelopeCard.open .envFlap{
+  transform: rotateX(165deg);
+}
+
+.envBtn:hover .env{
+  transform: translateY(-1px);
+  transition: transform .12s ease;
+}
+
+.footer{
+  text-align:center;
+  margin-top: 18px;
+  color:var(--muted);
+  font-size: 13px;
+}
